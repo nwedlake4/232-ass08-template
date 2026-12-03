@@ -20,28 +20,49 @@
 /// Verify that formatSideways(), formatLevelOrder() and formatDfs() all return "".
 void test_format_empty_tree_is_empty_string(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    BinaryTree tree;
+    std::string s = tree.formatSideways(1);
+    std::string s2 = tree.formatLevelOrder();
+    TEST_ASSERT_TRUE_MESSAGE(s == "", "String not empty");
+    TEST_ASSERT_TRUE_MESSAGE(s2 == "", "String not empty");
 }
 
 /// A tree with ONLY the root 42.
 /// Verify formatSideways() returns "--> 42\n".
 void test_format_sideways_single_node(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    BinaryTree tree;
+    tree.setRoot(42);
+    std::string s = tree.formatSideways(0);
+    TEST_ASSERT_TRUE_MESSAGE(s == "--> 42\n", "string not expected value");
 }
 
 /// Build the sample tree.
 /// Verify formatLevelOrder() returns "10\n5 20\n3 7\n".
 void test_format_level_order_levels(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    BinaryTree tree;
+    tree.setRoot(10);
+    TreeNode * x = tree.addLeft(tree.getRoot(), 5);
+    TreeNode * y = tree.addRight(tree.getRoot(), 20);
+    tree.addLeft(x, 3);
+    tree.addRight(y, 7);
+    std::string s = tree.formatLevelOrder();
+    TEST_ASSERT_TRUE_MESSAGE(s == "10\n5 20\n3 7\n", "string is not expected value");
 }
 
 /// Build the sample tree.
 /// Verify formatDfs() returns "10 5 3 7 20\n".
 void test_format_dfs_preorder(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    BinaryTree tree;
+    tree.setRoot(10);
+    TreeNode * x = tree.addLeft(tree.getRoot(), 5);
+    TreeNode * y = tree.addRight(tree.getRoot(), 20);
+    tree.addLeft(x, 3);
+    tree.addRight(x, 7);
+    std::string s = tree.formatDfs();
+    TEST_ASSERT_TRUE_MESSAGE(s == "10 5 3 7 20\n", "string not expected value");
 }
 
 // ============================================================
