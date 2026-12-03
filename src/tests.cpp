@@ -74,6 +74,13 @@ void test_format_dfs_preorder(void)
 /// Remove the file at the end.
 void test_save_and_load_roundtrip(void)
 {
+    BinaryTree tree;
+    tree.setRoot(10);
+    TreeNode * x = tree.addLeft(tree.getRoot(), 5);
+    TreeNode * y = tree.addRight(tree.getRoot(), 20);
+    tree.addLeft(x, 3);
+    tree.addRight(x, 7);
+    tree.save("file.bin");
     TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
 }
 
