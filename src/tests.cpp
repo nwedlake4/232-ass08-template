@@ -81,21 +81,40 @@ void test_save_and_load_roundtrip(void)
     tree.addLeft(x, 3);
     tree.addRight(x, 7);
     tree.save("file.bin");
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+
+    BinaryTree tree2("file.bin");
+    std::string s = tree2.formatDfs();
+    TEST_ASSERT_TRUE_MESSAGE(tree2.size() == 5, "Tree size not 5");
+    TEST_ASSERT_TRUE_MESSAGE(tree2.preorder() == tree.preorder(), "Tree preorders not equal");
+    TEST_ASSERT_TRUE_MESSAGE(tree2.inorder() == tree.inorder(), "Tree inorders not equal");
+
 }
 
 /// Save an EMPTY tree and load it back.
 /// Verify the loaded tree is empty() and its size() is 0. Remove the file.
 void test_save_and_load_empty_tree(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    BinaryTree tree;
+    tree.save("file2.bin");
+
+    BinaryTree tree2("file2.bin");
+    
+    TEST_ASSERT_TRUE_MESSAGE(tree2.empty(), "tree not empty");
+    TEST_ASSERT_TRUE_MESSAGE(tree2.size() == 0, "size not 0");
 }
 
 /// Try to construct a BinaryTree from a file that does not exist.
 /// Verify that TreeFileError is thrown (use try / catch and a bool flag).
 void test_load_missing_file_throws(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    bool error = false;
+    try {
+        BinaryTree tree("file3.bin");
+    }
+    catch (...){
+        error = true;
+    };
+    TEST_ASSERT_TRUE_MESSAGE(error == true, "error not thrown");
 }
 
 /// Create a file with std::ofstream (binary) that holds the 4 bytes "XXXX", then a std::int32_t 0
@@ -103,5 +122,20 @@ void test_load_missing_file_throws(void)
 /// Verify that TreeFileError is thrown. Remove the file.
 void test_load_wrong_magic_throws(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    std::ofstream file4("file4.bin");
+    const char * bytes = "XXXX";
+    file4.write(bytes, 4);
+    int32_t count = 0;
+    file4.write(reinterpret_cast<char *>(&count), 4);
+    const char byte = 0;
+    file4.write(&byte, 1);
+
+    bool error = false;
+    try {
+        BinaryTree tree("file4.bin");
+    }
+    catch (...){
+        error = true;
+    };
+    TEST_ASSERT_TRUE_MESSAGE(error == true, "error not thrown");
 }

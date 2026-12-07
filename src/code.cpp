@@ -169,7 +169,6 @@ void BinaryTree::save(const std::string &filename) const
 void BinaryTree::readNode(std::ifstream &in, TreeNode *parentPtr, TreeNode *&slot,
                           std::int32_t &nodesRead, std::int32_t expectedCount)
 {
-    // TODO: implement
     char marker = 0;
     in.read(&marker, sizeof(marker));
     if (!in){
@@ -205,6 +204,40 @@ void BinaryTree::readNode(std::ifstream &in, TreeNode *parentPtr, TreeNode *&slo
 /// A half-built tree must be destroyed (try / catch (...) { destroy(newRoot); throw; }).
 BinaryTree::BinaryTree(const std::string &filename) : rootPtr(nullptr), count(0)
 {
-    // TODO: implement
+    // TODO: implemen
+    std::ifstream in(filename, std::ios::binary);
+    if (!in){
+        throw TreeFileError("Could not open file");
+    }
+    char header [sizeof(kMagic)];
+    in.read(header, sizeof(kMagic));
+    for (int i = 0; i <sizeof(kMagic); i++) {
+        if (header[i] != kMagic[i]) {
+            throw TreeFileError("Header does not match kMagic");
+        }
+    }
+    int32_t x = 0;
+    in.read(reinterpret_cast<char *>(&x), sizeof(x));
+    if (!in){
+        throw TreeFileError("File ended early");
+    }
+    if (x < 0 || x > kMaxNodes) {
+        throw TreeFileError("Tree not right");
+    }
+    TreeNode * root = nullptr;
+    int32_t count = 0;
+    try {
+        readNode(in, nullptr, root, count, x);
+        if (count != x){
+            throw TreeFileError("Tree doesn't have expected number of nodes");
+        }
+    }
+    catch(...) {
+        destroy(root);
+        throw TreeFileError("Failed to build tree");
+    }
+    rootPtr = root;
+    this->count = count;
+
 }
 // ===== END PART 2 (do not remove this marker) =====

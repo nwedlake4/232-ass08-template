@@ -22,4 +22,6 @@
         "${workspaceFolder}/lib",
         "${workspaceFolder}/include"
     ]
+    ,
+    "C_Cpp.default.cppStandard": "c++23",
 }
