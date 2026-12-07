@@ -28,6 +28,9 @@ std::string AUTHOR_AUTHORSHIP = "I acknowledge that I have worked on this "
 std::string BinaryTree::formatSideways(int indent) const
 {
     std::string x = "";
+    if (indent < 0) {
+        throw std::invalid_argument("Indent less than 0");
+    }
     sidewaysFrom(rootPtr, 0, indent, x);
     return x;
 }
@@ -207,7 +210,7 @@ BinaryTree::BinaryTree(const std::string &filename) : rootPtr(nullptr), count(0)
     // TODO: implemen
     std::ifstream in(filename, std::ios::binary);
     if (!in){
-        throw TreeFileError("Could not open file");
+        throw TreeFileError("Could not open file: " + filename);
     }
     char header [sizeof(kMagic)];
     in.read(header, sizeof(kMagic));
